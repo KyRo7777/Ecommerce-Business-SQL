@@ -105,14 +105,17 @@ flowchart LR
 ## How to open
 
 ```bash
+# needs PostgreSQL 16 and python3
 git clone https://github.com/KyRo7777/Ecommerce-Business-SQL.git && cd Ecommerce-Business-SQL
-sudo apt-get install -y postgresql && sudo service postgresql start     # PostgreSQL 16
-createdb olist                                                           # the OS user needs a database role
+sudo apt-get install -y postgresql && sudo service postgresql start
+createdb olist            # your OS user needs a database role
 pip install pandas scipy matplotlib
-bash run_all.sh                                                          # about 1.5 minutes
+bash run_all.sh           # about 1.5 minutes
 ```
 
-`run_all.sh` was run end to end in one go in a Codespace after the last change (85 seconds on 2 cores): all five SQL files, 57 of 65 guide checks match (6 differ, 2 statistics), the pandas check reports 92 of 92 equal, and the charts were redrawn. The result CSVs came out identical to the committed ones.\n\nTo run a single file: `psql -d olist -f sql/05_views_functions.sql`, always from the repo root (the load script uses relative paths). Run order: 01, 02, 05, 03, 04.
+`run_all.sh` was run end to end in one go in a Codespace after the last change (85 seconds on 2 cores): all five SQL files, 57 of 65 guide checks match (6 differ, 2 statistics), the pandas check reports 92 of 92 equal, and the charts were redrawn. The result CSVs came out identical to the committed ones.
+
+To run a single file: `psql -d olist -f sql/05_views_functions.sql`, always from the repo root (the load script uses relative paths). Run order: 01, 02, 05, 03, 04.
 
 ## Data
 
