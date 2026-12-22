@@ -33,7 +33,7 @@ def monthly(ax):
     ax2 = ax.twinx(); ax2.plot(m.month, m.orders, color=ORANGE, lw=2.2, label='Orders'); ax2.set_ylabel('Orders per month'); ax2.spines['right'].set_visible(True)
     ax2.set_ylim(0, m.orders.max() * 1.15)
     nov = m[m.month == '2017-11-01'].iloc[0]
-    ax.annotate('Black Friday month\n' + f'{int(nov.orders):,} orders', (nov.month, nov.revenue), xytext=(-120, 75), textcoords='offset points', fontsize=9, color=DARK,
+    ax.annotate('Black Friday month\n' + f'{int(nov.orders):,} orders', (nov.month, nov.revenue), xytext=(0.04, 0.80), textcoords='axes fraction', fontsize=9, color=DARK,
                 arrowprops=dict(arrowstyle='->', color=GREY))
     ax.set_title('Revenue and orders per month (Jan 2017 - Aug 2018)')
 def categories(ax):
@@ -62,7 +62,7 @@ for k, (lab, val) in enumerate(cards):
     x = 0.04 + k * 0.16
     fig.patches.append(plt.Rectangle((x, 0.80), 0.148, 0.085, transform=fig.transFigure, color='#edf2f7', zorder=0))
     fig.text(x + 0.01, 0.865, lab, fontsize=10, color='#4a5568', va='top'); fig.text(x + 0.01, 0.835, val, fontsize=19, fontweight='bold', color=DARK, va='top')
-gs = fig.add_gridspec(2, 2, left=0.06, right=0.97, top=0.755, bottom=0.07, hspace=0.38, wspace=0.28)
+gs = fig.add_gridspec(2, 2, left=0.06, right=0.97, top=0.755, bottom=0.07, hspace=0.38, wspace=0.42)
 monthly(fig.add_subplot(gs[0, 0])); categories(fig.add_subplot(gs[0, 1])); delivery(fig.add_subplot(gs[1, 0])); reviews(fig.add_subplot(gs[1, 1]))
 save(fig, '00_hero.png')
 
