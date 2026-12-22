@@ -13,6 +13,7 @@ SQL analysis of the Olist Brazilian e-commerce data (99,441 orders, Sep 2016 - O
 | ![Delivery by state](images/05_delivery_by_state.png) | ![Review by delay](images/06_review_by_delay.png) |
 | ![RFM segments](images/07_rfm_segments.png) | ![Payments](images/08_payments.png) |
 | ![Seller concentration](images/09_seller_concentration.png) | ![Guide checks](images/10_guide_checks.png) |
+| ![Tableau dashboard](images/11_tableau_dashboard.png) | ![Tableau workbook open in Tableau Public](images/12_tableau_workbook_view.png) |
 
 ## Key findings
 
@@ -25,6 +26,17 @@ SQL analysis of the Olist Brazilian e-commerce data (99,441 orders, Sep 2016 - O
 7. **Late delivery wrecks the review.** Late orders average 2.27 stars against 4.29 on time (Welch t = -100.8, p < 1e-300) and 62% of them get 1-2 stars. The score falls with every day of delay: 3.29 for 1-3 days late, 1.70 beyond a week.
 8. **Seller concentration.** The top 10% of sellers make 67.6% of revenue, the top 20% make 82.7%. Only 2 sellers meet the risk rule (average review below 3 and more than 50 orders), both in SP.
 9. **Data integrity.** 775 orders have no items (603 unavailable, 164 canceled, 8 stuck in created / invoiced / shipped). 249 orders have payments that differ from items + freight by more than R$1: 229 are card installments paid with interest, 17 paid less and 3 paid slightly more with a single payment. Vouchers explain none of them.
+
+## Tableau version
+
+![Tableau dashboard](images/11_tableau_dashboard.png)
+
+A Tableau dashboard of the main findings: [`tableau/Olist_Business_Dashboard.twbx`](tableau/Olist_Business_Dashboard.twbx), a packaged workbook with the data inside as extracts. One dashboard, four sheets: revenue per month, top 10 categories by revenue, average delivery days by customer state, and average review score by delivery against the estimated date. Every figure is a result of the SQL files, copied to [`tableau/data/`](tableau/data); Tableau does no new calculation.
+
+- **Open it:** the free Tableau Public Desktop (2026.3) or any Tableau Desktop opens the `.twbx` directly. It is the same view as the second picture in the gallery.
+- **How it was made:** [`tableau/build/build_workbook.js`](tableau/build/build_workbook.js) writes the workbook XML, [`tableau/build/make_extracts.py`](tableau/build/make_extracts.py) turns the four CSVs into `.hyper` extracts (Tableau's Hyper API). Tableau Public Desktop opened the file, rendered all four sheets and the dashboard, and wrote the packaged workbook with File > Export Packaged Workbook. Tableau Public only opens workbooks whose data is an extract, which is why the extracts exist.
+- **Local file only.** It was never saved to or published on the Tableau Public website.
+- **Rough edges:** axis titles are Tableau defaults ("Month of month"), the review sheet shows the SQL bucket names, and the delivery chart does not fill its panel in presentation mode. Raw order data is not in the workbook, only the 62 result rows of the four small CSVs.
 
 ## Deliverables
 
@@ -39,6 +51,7 @@ SQL analysis of the Olist Brazilian e-commerce data (99,441 orders, Sep 2016 - O
 | [`checks/pandas_check.py`](checks/pandas_check.py) | independent pandas / scipy recalculation, output in [`checks/results/`](checks/results) |
 | [`charts/make_charts.py`](charts/make_charts.py) | draws the pictures in [`images/`](images) from the result CSVs |
 | [`run_all.sh`](run_all.sh) | runs everything in the right order |
+| [`tableau/Olist_Business_Dashboard.twbx`](tableau/Olist_Business_Dashboard.twbx), [`tableau/build/`](tableau/build), [`tableau/data/`](tableau/data) | the Tableau dashboard, the scripts that build it and its four small source CSVs |
 | [`PROJECT_GUIDE.md`](PROJECT_GUIDE.md), [`DATA_PROFILE.md`](DATA_PROFILE.md), [`LICENSE`](LICENSE), [`data/`](data) | the project brief, the column profile, the licence and the 9 raw files |
 
 The scorecard function in use:
