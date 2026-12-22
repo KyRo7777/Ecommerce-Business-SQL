@@ -1,0 +1,8 @@
+combo,orders,pct_of_orders
+credit_card,74259,74.68
+boleto,19784,19.90
+credit_card + voucher,2245,2.26
+voucher,1621,1.63
+debit_card,1527,1.54
+not_defined,3,0.00
+credit_card + debit_card,1,0.00

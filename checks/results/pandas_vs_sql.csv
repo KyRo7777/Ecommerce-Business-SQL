@@ -1,0 +1,93 @@
+item,sql,pandas,diff,equal
+guide_check D1,610.0,610.0,0.0,True
+guide_check D1b,623.0,623.0,0.0,True
+guide_check D2,261831.0,261831.0,0.0,True
+guide_check D3,2.98,2.98,0.0,True
+guide_check D4,88.34,88.34,0.0,True
+guide_check A1,775.0,775.0,0.0,True
+guide_check A2,0.0,0.0,0.0,True
+guide_check A3,249.0,249.0,0.0,True
+guide_check A3b,98665.0,98665.0,0.0,True
+guide_check A4,96096.0,96096.0,0.0,True
+guide_check A5,99441.0,99441.0,0.0,True
+guide_check A6,13.592,13.592,0.0,True
+guide_check A6b,0.0,0.0,0.0,True
+guide_check O1,13.592,13.592,0.0,True
+guide_check O10a,1.037,1.037,0.0,True
+guide_check O10b,1.259,1.259,0.0,True
+guide_check O10c,3.0,3.0,0.0,True
+guide_check O11,38.28,38.28,0.0,True
+guide_check O12,63.37,63.37,0.0,True
+guide_check O13,3.12,3.12,0.0,True
+guide_check O14a,73.92,73.92,0.0,True
+guide_check O14b,3.507,3.507,0.0,True
+guide_check O14c,19.04,19.04,0.0,True
+guide_check O14d,5.56,5.56,0.0,True
+guide_check O14e,1.47,1.47,0.0,True
+guide_check O15a,12.094,12.094,0.0,True
+guide_check O15b,6.773,6.773,0.0,True
+guide_check O16a,8.3,8.3,0.0,True
+guide_check O16b,3.0,3.0,0.0,True
+guide_check O16c,3.0,3.0,0.0,True
+guide_check O17a,4.086,4.086,0.0,True
+guide_check O17b,4.086,4.086,0.0,True
+guide_check O17c,57.78,57.78,0.0,True
+guide_check O17d,11.51,11.51,0.0,True
+guide_check O18,62.42,62.42,0.0,True
+guide_check O19,67.49,67.49,0.0,True
+guide_check O2,2.252,2.252,0.0,True
+guide_check O20,1.241,1.241,0.0,True
+guide_check O3,99441.0,99441.0,0.0,True
+guide_check O4,136.68,136.68,0.0,True
+guide_check O4b,137.75,137.75,0.0,True
+guide_check O5,86.9,86.9,0.0,True
+guide_check O6,800.0,800.0,0.0,True
+guide_check O7,6749.0,6749.0,0.0,True
+guide_check O8,2.373,2.373,0.0,True
+guide_check O9,201711.0,201711.0,0.0,True
+guide_check O9b,7544.0,7544.0,0.0,True
+guide_check R1,96.88,96.88,0.0,True
+guide_check R2,36.69,36.69,0.0,True
+guide_check R3,2.295,2.295,0.0,True
+guide_check S1,2.27,2.27,0.0,True
+guide_check S2,4.29,4.29,0.0,True
+guide_check S3,-0.0265,-0.0265,0.0,True
+guide_check S4,8.3,8.3,0.0,True
+guide_check S5,28.98,28.98,0.0,True
+guide_check S6,-100.79,-100.79,0.0,True
+guide_check S7,781.8,781.8,0.0,True
+guide_check T1,99441.0,99441.0,0.0,True
+guide_check T2,112650.0,112650.0,0.0,True
+guide_check T3,103886.0,103886.0,0.0,True
+guide_check T4,99224.0,99224.0,0.0,True
+guide_check T5,99441.0,99441.0,0.0,True
+guide_check T6,32951.0,32951.0,0.0,True
+guide_check T7,3095.0,3095.0,0.0,True
+guide_check T8,1000163.0,1000163.0,0.0,True
+q01 monthly sales,122.0,25.0,0.049929945150509525,True
+q02 top categories,55.0,11.0,5.820766091346741e-11,True
+q03a revenue by state,108.0,27.0,0.004921131724493932,True
+q03b state flow,1251.0,417.0,0.000499914186243712,True
+q04 black friday,15.0,5.0,0.004774516001993856,True
+q05 new vs returning,75.0,25.0,0.0048235036176276225,True
+q07 cohort retention,675.0,225.0,0.0049659863945578225,True
+q06 repeat purchase,10.0,5.0,0.003481518481518453,True
+q08 rfm: total customers,94983.0,94983.0,0.0,True
+q08 rfm: total revenue,13494400.739999998,13494400.74,1.862645149230957e-09,True
+q08 rfm: largest segment size gap (customers; tie handling of NTILE),0.0,0.0,58.0,True
+q09a payment types,30.0,5.0,0.004583528349158428,True
+q09b installments by band,20.0,5.0,0.03592233009709389,True
+q09c payment combos,14.0,7.0,0.004585679806918819,True
+q10 delivery by state,108.0,27.0,0.0049260042283307826,True
+q11a late by month,69.0,23.0,0.004893887175766665,True
+q11b late by state and month,1112.0,556.0,0.004999999999999005,True
+q12a review late vs on-time,10.0,2.0,0.0035286159900778102,True
+q12b review distribution,20.0,5.0,0.0046698691637985235,True
+q12c review by delay,15.0,5.0,0.04009051755602577,True
+q13a top sellers,100.0,20.0,0.004995655951346656,True
+q13b seller deciles,40.0,10.0,0.004890784401595238,True
+q14 seller risk list,8.0,2.0,0.0033333333333338544,True
+q15 orders without items,5.0,5.0,0.0,True
+q16a payment mismatch causes,6.0,3.0,7.105427357601002e-15,True
+q16b payment mismatch top 10,10.0,10.0,7.105427357601002e-14,True
+q17 order status,16.0,8.0,0.004971892881205941,True

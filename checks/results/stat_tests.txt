@@ -1,0 +1,4 @@
+Statistical tests (pandas/scipy on the files in data/)
+Review score late vs on-time: mean 2.270 (n=6381) vs 4.290 (n=89443); Welch t = -100.79, p = 0
+Spearman rho freight share vs review score: -0.0265, p = 1.2e-16 (n=97917)
+ANOVA delivery days across 27 states: F = 781.8, p = 0; SP 8.30 days vs RR 28.98 days

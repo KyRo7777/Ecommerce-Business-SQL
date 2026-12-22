@@ -1,0 +1,11 @@
+order_id,order_status,items_plus_freight,paid,difference,n_payment_types,max_installments,first_payment_type
+ce6d150fb29ada17d2082f4847107665,delivered,1403.66,1586.47,182.81,1,10,credit_card
+6e5fe7366a2e1bfbf3257dba0af1267f,delivered,287.91,406.92,119.01,1,10,credit_card
+70b742795bc441e94a44a084b6d9ce7a,delivered,466.93,578.82,111.89,1,20,credit_card
+996c7e73600ad3723e8627ab7bef81e4,delivered,587.90,664.43,76.53,1,10,credit_card
+70b7e94ea46d3e8b5bc12a50186edaf0,delivered,213.15,274.84,61.69,1,24,credit_card
+bc2c82b0ef78d2252b6176d1972db7c9,delivered,242.01,303.02,61.01,1,21,credit_card
+af9ffff2ce6b3defd34fd4c78857a379,delivered,413.17,466.97,53.80,1,10,credit_card
+262118ce178bb3e4590a3adcf6d62e6b,delivered,177.74,126.12,-51.62,1,5,credit_card
+bfdb5bbb06458d600a33d61f5f287472,delivered,348.93,394.36,45.43,1,10,credit_card
+8d9c0dc8d5a2ce804f6b925d8f8e6c1d,delivered,254.45,293.89,39.44,1,12,credit_card

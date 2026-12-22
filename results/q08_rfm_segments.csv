@@ -1,0 +1,8 @@
+segment,customers,customer_pct,revenue,revenue_pct,avg_recency_days,avg_orders,avg_spend
+1 Loyal and recent,1234,1.30,332497.69,2.46,138,2.15,269.45
+2 Loyal but lapsing,1653,1.74,417970.74,3.10,371,2.08,252.86
+3 Big recent one-timers,14693,15.47,3936709.86,29.17,142,1.00,267.93
+4 Recent one-timers,22065,23.23,1226940.24,9.09,140,1.00,55.61
+5 Big lapsed one-timers,13956,14.69,3882716.51,28.77,446,1.00,278.21
+6 Lapsed one-timers,23012,24.23,1284992.65,9.52,446,1.00,55.84
+7 Middle,18370,19.34,2412573.05,17.88,270,1.00,131.33

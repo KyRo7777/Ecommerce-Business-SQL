@@ -1,0 +1,66 @@
+id,section,claim,guide_value,live_value,tolerance,status,note
+D1,Cleaning,Products without a category,610,610,0,MATCH,
+D1b,Cleaning,"Products that COALESCE(english, 'unknown') labels unknown",610,623,0,DIFFERENT,"623, not 610: the guide's COALESCE also relabels 13 products whose Portuguese category (pc_gamer, portateis_cozinha) has no row in the translation file. 02_load_clean.sql keeps their Portuguese name, so unknown = the 610 products with no category."
+D2,Cleaning,Geolocation exact duplicate rows,261831,261831,0,MATCH,
+D3,Cleaning,Orders with NULL delivery date (%),3,2.98,0.5,MATCH,
+D4,Cleaning,Reviews without a title (%),88,88.34,0.5,MATCH,
+A1,Integrity,Orders with no items,775,775,0,MATCH,
+A2,Integrity,Items whose order_id is not in orders,0,0,0,MATCH,
+A3,Integrity,Orders where SUM(payment_value) differs from SUM(price+freight) by more than R$1,249,249,0,MATCH,
+A3b,Integrity,... out of orders that have items and payments,98665,98665,0,MATCH,
+A4,Integrity,Distinct customer_unique_id,96096,96096,0,MATCH,
+A5,Integrity,order_summary row count = orders,99441,99441,0,MATCH,
+A6,Integrity,Revenue from the view (R$ M),13.59,13.592,0.005,MATCH,
+A6b,Integrity,Revenue view minus revenue from raw items (R$),0,0.00,0.005,MATCH,
+O1,Observations,Revenue (R$ M),13.59,13.592,0.005,MATCH,
+O10a,Observations,Top-3 categories: smallest revenue (R$ M),1.0,1.037,0.05,MATCH,
+O10b,Observations,Top-3 categories: largest revenue (R$ M),1.3,1.259,0.05,MATCH,
+O10c,Observations,"Top-3 are health_beauty, watches_gifts, bed_bath_table (count of 3)",3,3,0,MATCH,
+O11,Observations,SP share of revenue (%),38,38.28,0.5,MATCH,
+O12,Observations,SP + RJ + MG share of revenue (%),63,63.37,0.5,MATCH,
+O13,Observations,Customers with a second order (% of unique customers),3.1,3.12,0.05,MATCH,
+O14a,Observations,Credit card share of payment records (%),74,73.92,0.5,MATCH,
+O14b,Observations,"Average installments, credit card",3.5,3.507,0.05,MATCH,
+O14c,Observations,Boleto share (%),19,19.04,0.5,MATCH,
+O14d,Observations,Voucher share (%),5.6,5.56,0.05,MATCH,
+O14e,Observations,Debit card share (%),1.5,1.47,0.05,MATCH,
+O15a,Observations,Average delivery days,12.1,12.094,0.05,MATCH,Delivery days are whole completed days (fraction dropped): the guide's 12.1 and 8.3 only reproduce that way. With fractional days the average is 12.56.
+O15b,Observations,Late deliveries (%),6.8,6.773,0.05,MATCH,
+O16a,Observations,SP average delivery days,8.3,8.30,0.05,MATCH,Delivery days are whole completed days (fraction dropped): the guide's 12.1 and 8.3 only reproduce that way. With fractional days the average is 12.56.
+O16b,Observations,"Northern states with average 26-29 days: AM, AP, RR (count of 3)",3,3,0,MATCH,
+O16c,Observations,All 7 northern states (AC AM AP PA RO RR TO) between 26 and 29 days (count of 7),7,3,0,DIFFERENT,"Only AM, AP and RR are at 26-29 days. AC, PA, RO and TO deliver faster, so ""the northern states 26-29 days"" is true for 3 of the 7."
+O17a,Observations,"Average review score, all review rows",4.09,4.086,0.005,MATCH,"Reproduces when each review row is counted (99,224 rows), not one review per order."
+O17b,Observations,"Average review score, latest review per order",4.09,4.086,0.005,MATCH,
+O17c,Observations,5-star reviews (% of review rows),58,57.78,0.5,MATCH,"Reproduces when each review row is counted (99,224 rows), not one review per order."
+O17d,Observations,1-star reviews (% of review rows),11.5,11.51,0.05,MATCH,"Reproduces when each review row is counted (99,224 rows), not one review per order."
+O18,Observations,Late orders that get 1-2 stars (%),62,62.42,0.5,MATCH,
+O19,Observations,Revenue share of the top 10% of sellers (%),67.5,67.49,0.05,MATCH,
+O2,Observations,Freight (R$ M),2.25,2.252,0.005,MATCH,
+O20,Observations,Canceled + unavailable orders (% of orders),1.2,1.241,0.05,MATCH,
+O3,Observations,Orders,99441,99441,0,MATCH,
+O4,Observations,AOV = revenue / ALL orders (R$),138,136.68,0.5,DIFFERENT,"136.68 is revenue / ALL 99,441 orders (the guide's own formula). R$138 is revenue / the 98,666 orders that have items (O4b = 137.75)."
+O4b,Observations,AOV = revenue / orders that have items (R$),138,137.75,0.5,MATCH,
+O5,Observations,Median order value (R$),87,86.90,0.5,MATCH,
+O6,Observations,Orders in Jan 2017,800,800,0,MATCH,
+O7,Observations,"Average monthly orders Jan-Aug 2018 (""about 7,000"")",7000,6749,300,MATCH,
+O8,Observations,Jan-Aug revenue 2018 / 2017 (x),2.4,2.373,0.05,MATCH,
+O9,Observations,Peak month by orders (yyyymm),201711,201711,0,MATCH,
+O9b,Observations,Orders in the peak month,7544,7544,0,MATCH,
+R1,Recommendations,One-time buyers (% of unique customers),97,96.88,0.5,MATCH,
+R2,Recommendations,Late orders produce MOST of the 1-star reviews: share of 1-star orders that were late (%),50,36.69,0,DIFFERENT,"Wrong: late orders are 6.8% of orders but only about 37% of the 1-star orders. Late delivery is over-represented in 1-star reviews, it is not the majority cause."
+R3,Recommendations,Black Friday month (Nov 2017) revenue vs an average month Jan-Oct 2017 (x),1.5,2.295,0.1,DIFFERENT,"Depends on the baseline. Nov 2017 revenue is 2.3x the average month Jan-Oct 2017 because the business grew all year; against the three months before (Aug-Oct 2017) it is 1.63x, closest to the guide's 1.5x. Black Friday day itself is 6.0x an average November day. See results/q04_black_friday.csv."
+S1,Statistics,"Average review, late orders",2.27,2.270,0.005,MATCH,
+S2,Statistics,"Average review, on-time orders",4.29,4.290,0.005,MATCH,
+S3,Statistics,Spearman rho: freight share vs review score,-0.03,-0.0265,0.005,MATCH,
+S4,Statistics,"Average delivery days, SP",8,8.30,0.5,MATCH,
+S5,Statistics,"Average delivery days, RR",29,28.98,0.5,MATCH,
+S6,Statistics,"Welch t-statistic, review late vs on-time (p-value in checks/)",,-100.79,,INFO,Test statistic only; the p-value is computed in checks/stat_tests.py (SQL has no t distribution).
+S7,Statistics,"ANOVA F, delivery days across states (p-value in checks/)",,781.8,,INFO,Test statistic only; the p-value is computed in checks/stat_tests.py.
+T1,Table rows,orders,99441,99441,0,MATCH,
+T2,Table rows,order_items,112650,112650,0,MATCH,
+T3,Table rows,order_payments,103886,103886,0,MATCH,
+T4,Table rows,order_reviews,99225,99224,0,DIFFERENT,"The file has 99,224 review rows, one fewer than the guide's table says (the guide's own DATA_PROFILE.md says 99,224)."
+T5,Table rows,customers,99441,99441,0,MATCH,
+T6,Table rows,products,32951,32951,0,MATCH,
+T7,Table rows,sellers,3095,3095,0,MATCH,
+T8,Table rows,geolocation,1000163,1000163,0,MATCH,

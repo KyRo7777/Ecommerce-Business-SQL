@@ -1,0 +1,6 @@
+comparison,revenue,baseline_revenue,ratio
+Nov 2017 vs average month Jan-Oct 2017,1010271.37,440162.14,2.30
+Nov 2017 vs average month Aug-Oct 2017,1010271.37,620864.27,1.63
+Nov 2017 vs Dec 2017 (the month after),1010271.37,743914.17,1.36
+Black Friday day (2017-11-24) vs average day 1-23 Nov 2017,152653.74,25409.18,6.01
+Black Friday week (20-26 Nov) vs average of the 4 weeks before,407169.06,154681.84,2.63

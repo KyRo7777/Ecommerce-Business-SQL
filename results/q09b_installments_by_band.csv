@@ -1,0 +1,6 @@
+price_band,orders,credit_card_payments,avg_installments,pct_in_installments
+1 under R$50,29393,21265,2.06,44.9
+2 R$50-100,28314,21833,3.12,64.0
+3 R$100-200,25854,20646,4.00,79.5
+4 R$200-500,11463,9476,5.37,87.1
+5 R$500+,3641,3058,7.21,92.1
