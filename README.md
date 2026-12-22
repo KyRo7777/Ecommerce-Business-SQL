@@ -13,7 +13,6 @@ SQL analysis of the Olist Brazilian e-commerce data (99,441 orders, Sep 2016 - O
 | ![Delivery by state](images/05_delivery_by_state.png) | ![Review by delay](images/06_review_by_delay.png) |
 | ![RFM segments](images/07_rfm_segments.png) | ![Payments](images/08_payments.png) |
 | ![Seller concentration](images/09_seller_concentration.png) | ![Guide checks](images/10_guide_checks.png) |
-| ![Tableau dashboard](images/11_tableau_dashboard.png) | ![Tableau workbook open in Tableau Public](images/12_tableau_workbook_view.png) |
 
 ## Key findings
 
@@ -31,12 +30,19 @@ SQL analysis of the Olist Brazilian e-commerce data (99,441 orders, Sep 2016 - O
 
 ![Tableau dashboard](images/11_tableau_dashboard.png)
 
-A Tableau dashboard of the main findings: [`tableau/Olist_Business_Dashboard.twbx`](tableau/Olist_Business_Dashboard.twbx), a packaged workbook with the data inside as extracts. One dashboard, four sheets: revenue per month, top 10 categories by revenue, average delivery days by customer state, and average review score by delivery against the estimated date. Every figure is a result of the SQL files, copied to [`tableau/data/`](tableau/data); Tableau does no new calculation.
+A Tableau dashboard of the main findings: [`tableau/Olist_Business_Dashboard.twbx`](tableau/Olist_Business_Dashboard.twbx), a packaged workbook with the data inside as extracts. One dashboard, four sheets, each with a plain-language title and readable axes:
 
-- **Open it:** the free Tableau Public Desktop (2026.3) or any Tableau Desktop opens the `.twbx` directly. It is the same view as the second picture in the gallery.
-- **How it was made:** [`tableau/build/build_workbook.js`](tableau/build/build_workbook.js) writes the workbook XML, [`tableau/build/make_extracts.py`](tableau/build/make_extracts.py) turns the four CSVs into `.hyper` extracts (Tableau's Hyper API). Tableau Public Desktop opened the file, rendered all four sheets and the dashboard, and wrote the packaged workbook with File > Export Packaged Workbook. Tableau Public only opens workbooks whose data is an extract, which is why the extracts exist.
+- **Revenue per month**, Jan 2017 to Aug 2018.
+- **Top 10 categories by revenue**, the top 3 in orange.
+- **Days to deliver by state**, slowest first, coloured by region group (blue South and South-East, orange Centre-West and North-East, red North).
+- **Average review score by delivery against the estimate**, red from 4 days late.
+
+The numbers are results of the SQL files, copied to [`tableau/data/`](tableau/data); Tableau does no new calculation. Three of the four CSVs carry one extra text column (`highlight`, `region`, `status`) that only exists to colour the bars.
+
+- **Open it:** the free Tableau Public Desktop (2026.3) or any Tableau Desktop opens the `.twbx` directly. It was checked by opening a copy in an empty folder after its sources were deleted: all four sheets and the dashboard load, so the file is self-contained.
+- **How it was made:** [`tableau/build/make_extracts.py`](tableau/build/make_extracts.py) turns the four CSVs into `.hyper` extracts (Tableau's Hyper API) and [`tableau/build/build_workbook.js`](tableau/build/build_workbook.js) writes the workbook XML. Tableau Public Desktop opened it, rendered everything, and wrote the packaged workbook with File > Export Packaged Workbook. Tableau Public only opens workbooks whose data is an extract, which is why the extracts exist.
 - **Local file only.** It was never saved to or published on the Tableau Public website.
-- **Rough edges:** axis titles are Tableau defaults ("Month of month"), the review sheet shows the SQL bucket names, and the delivery chart does not fill its panel in presentation mode. Raw order data is not in the workbook, only the 62 result rows of the four small CSVs.
+- **Rough edges that are left:** the revenue chart is short because the 27-state chart takes most of the height, and the longest labels are cut by Tableau ("computers_access..", "On time (0-6 days e.."). Raw order data is not in the workbook, only the 62 result rows.
 
 ## Deliverables
 
@@ -103,10 +109,10 @@ git clone https://github.com/KyRo7777/Ecommerce-Business-SQL.git && cd Ecommerce
 sudo apt-get install -y postgresql && sudo service postgresql start     # PostgreSQL 16
 createdb olist                                                           # the OS user needs a database role
 pip install pandas scipy matplotlib
-bash run_all.sh                                                          # about 2 minutes
+bash run_all.sh                                                          # about 1.5 minutes
 ```
 
-To run a single file: `psql -d olist -f sql/05_views_functions.sql`, always from the repo root (the load script uses relative paths). Run order: 01, 02, 05, 03, 04.
+`run_all.sh` was run end to end in one go in a Codespace after the last change (85 seconds on 2 cores): all five SQL files, 57 of 65 guide checks match (6 differ, 2 statistics), the pandas check reports 92 of 92 equal, and the charts were redrawn. The result CSVs came out identical to the committed ones.\n\nTo run a single file: `psql -d olist -f sql/05_views_functions.sql`, always from the repo root (the load script uses relative paths). Run order: 01, 02, 05, 03, 04.
 
 ## Data
 

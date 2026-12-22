@@ -14,7 +14,7 @@ def save(fig, name):
     fig.savefig(I + name, dpi=110, facecolor='white', bbox_inches='tight', metadata=META); plt.close(fig)
 def rd(f):
     import glob; return pd.read_csv(glob.glob(R + f + '*.csv')[0])
-money_m = FuncFormatter(lambda v, _: f'R${v/1e6:.1f}M'); money_k = FuncFormatter(lambda v, _: f'R${v/1e3:.0f}K')
+money_m = FuncFormatter(lambda v, _: 'R$0' if v == 0 else f'R${v/1e6:.1f}M'); money_k = FuncFormatter(lambda v, _: f'R${v/1e3:.0f}K')
 
 m = rd('q01'); m['month'] = pd.to_datetime(m.month)
 m = m[(m.month >= '2017-01-01') & (m.month <= '2018-08-01')]   # Sep 2016 - Dec 2016 and Sep-Oct 2018 are a handful of orders
@@ -26,14 +26,15 @@ kpi = dict(revenue=m.revenue.sum() + rd('q01').query("month < '2017-01-01' or mo
 live = gc.set_index('id').live_value
 
 def monthly(ax):
-    ax.bar(m.month, m.revenue, width=22, color=BLUE, label='Revenue')
+    ax.bar(m.month, m.revenue, width=22, color=BLUE, label='Revenue (left axis)')
     ax.yaxis.set_major_formatter(money_m); ax.set_ylabel('Revenue per month')
     import matplotlib.dates as mdates
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3)); ax.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y')); ax.set_ylim(0, m.revenue.max() * 1.35)
-    ax2 = ax.twinx(); ax2.plot(m.month, m.orders, color=ORANGE, lw=2.2, label='Orders'); ax2.set_ylabel('Orders per month'); ax2.spines['right'].set_visible(True)
+    ax2 = ax.twinx(); ax2.plot(m.month, m.orders, color=ORANGE, lw=2.2, label='Orders (right axis)'); ax2.set_ylabel('Orders per month'); ax2.spines['right'].set_visible(True)
     ax2.set_ylim(0, m.orders.max() * 1.15)
+    h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels(); ax.legend(h1 + h2, l1 + l2, loc='upper left', frameon=False, fontsize=9)
     nov = m[m.month == '2017-11-01'].iloc[0]
-    ax.annotate('Black Friday month\n' + f'{int(nov.orders):,} orders', (nov.month, nov.revenue), xytext=(0.04, 0.80), textcoords='axes fraction', fontsize=9, color=DARK,
+    ax.annotate('Black Friday month\n' + f'{int(nov.orders):,} orders', (nov.month, nov.revenue), xytext=(0.04, 0.68), textcoords='axes fraction', fontsize=9, color=DARK,
                 arrowprops=dict(arrowstyle='->', color=GREY))
     ax.set_title('Revenue and orders per month (Jan 2017 - Aug 2018)')
 def categories(ax):
@@ -44,8 +45,10 @@ def delivery(ax):
     d = dl.sort_values('avg_days')
     north = ['AC', 'AM', 'AP', 'PA', 'RO', 'RR', 'TO']
     ax.bar(d.state, d.avg_days, color=[RED if s in north else BLUE for s in d.state])
-    ax.axhline(12.1, color=GREY, ls='--', lw=1); ax.text(len(d) - 0.5, 12.6, 'national average 12.1 days', ha='right', fontsize=9, color='#4a5568')
-    ax.set_ylabel('Average days to deliver'); ax.set_title('Delivery time by customer state (red = northern states)'); ax.tick_params(axis='x', labelsize=8)
+    from matplotlib.patches import Patch
+    ax.axhline(12.1, color='#4a5568', ls='--', lw=1.2)
+    ax.legend(handles=[plt.Line2D([0], [0], color='#4a5568', ls='--', lw=1.2, label='National average: 12.1 days'), Patch(color=BLUE, label='Other states'), Patch(color=RED, label='Northern states')], loc='upper left', frameon=False, fontsize=9)
+    ax.set_ylabel('Average days to deliver'); ax.set_title('Average delivery time by customer state'); ax.tick_params(axis='x', labelsize=8)
 def reviews(ax):
     ax.bar(rv.delay_bucket.str[2:].str.replace(' (0-6 days early)', '', regex=False), rv.avg_review, color=[BLUE, BLUE, ORANGE, RED, RED])
     for x, (v, n) in enumerate(zip(rv.avg_review, rv.orders)): ax.text(x, v + 0.05, f'{v:.2f}\n({n:,} orders)', ha='center', fontsize=8.5, color=DARK)
@@ -74,7 +77,7 @@ for fn, name, size in ((monthly, '01_monthly_revenue.png', (11, 5.5)), (categori
 fig, ax = plt.subplots(figsize=(11, 5.5)); s = st.head(12)
 ax.bar(s.state, s.revenue, color=[ORANGE if x in ('SP', 'RJ', 'MG') else BLUE for x in s.state]); ax.yaxis.set_major_formatter(money_m); ax.set_ylabel('Revenue')
 ax2 = ax.twinx(); ax2.plot(s.state, s.cumulative_share_pct, color=DARK, marker='o', lw=1.8); ax2.set_ylim(0, 105); ax2.set_ylabel('Cumulative share of revenue (%)'); ax2.spines['right'].set_visible(True)
-for x, v in zip(s.state[:3], s.cumulative_share_pct[:3]): ax2.text(x, v + 3, f'{v:.0f}%', ha='center', fontsize=9)
+for x, v in zip(s.state[:3], s.cumulative_share_pct[:3]): ax2.annotate(f'{v:.0f}%', (x, v), xytext=(7, 9), textcoords='offset points', fontsize=9)
 ax.set_title('Revenue by customer state: SP + RJ + MG = 63%'); save(fig, '03_revenue_by_state.png')
 
 # 04 cohort retention heatmap (months 1-12, cohorts with at least 500 customers)
@@ -91,6 +94,8 @@ fig.colorbar(im, ax=ax, label='% of cohort'); save(fig, '04_cohort_retention.png
 # 07 RFM
 fig, ax = plt.subplots(figsize=(11, 5.5)); r = rfm.copy(); r['label'] = r.segment.str[2:]; x = np.arange(len(r)); w = 0.38
 ax.bar(x - w / 2, r.customer_pct, w, color=BLUE, label='% of customers'); ax.bar(x + w / 2, r.revenue_pct, w, color=ORANGE, label='% of revenue')
+for xx, (a_, b_) in enumerate(zip(r.customer_pct, r.revenue_pct)):
+    ax.text(xx - w / 2, a_ + 0.4, f'{a_:.0f}%', ha='center', fontsize=8); ax.text(xx + w / 2, b_ + 0.4, f'{b_:.0f}%', ha='center', fontsize=8)
 ax.set_xticks(x); ax.set_xticklabels(r.label, rotation=18, ha='right', fontsize=9); ax.set_ylabel('%'); ax.legend(frameon=False); ax.set_title('RFM segments: share of customers vs share of revenue')
 save(fig, '07_rfm_segments.png')
 
@@ -106,7 +111,7 @@ plt.setp(a2.get_xticklabels(), rotation=12); save(fig, '08_payments.png')
 fig, ax = plt.subplots(figsize=(10, 5.5)); ax.bar(dec.decile, dec.revenue_share_pct, color=BLUE); ax.set_xticks(dec.decile)
 ax.set_xlabel('Seller decile by revenue (1 = top 10% of sellers)'); ax.set_ylabel('% of revenue')
 ax2 = ax.twinx(); ax2.plot(dec.decile, dec.cumulative_share_pct, color=ORANGE, marker='o'); ax2.set_ylim(0, 105); ax2.spines['right'].set_visible(True); ax2.set_ylabel('Cumulative %')
-ax.text(1, dec.revenue_share_pct.iloc[0] + 1, f'{dec.revenue_share_pct.iloc[0]:.1f}%', ha='center', fontsize=10, fontweight='bold'); ax.set_title('Seller concentration: the top 10% of sellers make 67.5% of revenue')
+ax.text(1, dec.revenue_share_pct.iloc[0] + 1, f'{dec.revenue_share_pct.iloc[0]:.1f}%', ha='center', fontsize=10, fontweight='bold'); ax.set_title(f'Seller concentration: the top 10% of sellers make {dec.revenue_share_pct.iloc[0]:.1f}% of revenue')
 save(fig, '09_seller_concentration.png')
 
 # 10 guide check summary

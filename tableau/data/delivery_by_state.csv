@@ -1,28 +1,28 @@
-state,delivered_orders,avg_days,median_days,late_pct
-SP,40494,8.30,7,4.49
-PR,4923,11.53,10,4.04
-MG,11354,11.54,10,4.57
-DF,2080,12.51,11,5.67
-SC,3546,14.48,13,8.21
-RS,5344,14.82,13,6.08
-RJ,12350,14.85,12,12.11
-GO,1957,15.15,13,6.54
-MS,701,15.19,13,9.70
-ES,1995,15.33,13,10.73
-TO,274,17.23,15,9.85
-MT,886,17.59,16,5.98
-PE,1593,17.97,15,9.60
-RN,474,18.82,16,9.28
-BA,3256,18.87,16,12.16
-RO,243,18.91,17,2.88
-PI,476,18.99,16,13.87
-PB,517,19.95,18,10.44
-AC,80,20.64,18,3.75
-CE,1279,20.82,18,13.76
-SE,335,21.03,18,15.22
-MA,717,21.12,19,17.43
-PA,946,23.32,21,11.21
-AL,397,24.04,22,21.41
-AM,145,25.99,25,2.76
-AP,67,26.73,24,2.99
-RR,41,28.98,25,12.20
+state,delivered_orders,avg_days,median_days,late_pct,region
+SP,40494,8.30,7,4.49,A South and South-East
+PR,4923,11.53,10,4.04,A South and South-East
+MG,11354,11.54,10,4.57,A South and South-East
+DF,2080,12.51,11,5.67,B Centre-West and North-East
+SC,3546,14.48,13,8.21,A South and South-East
+RS,5344,14.82,13,6.08,A South and South-East
+RJ,12350,14.85,12,12.11,A South and South-East
+GO,1957,15.15,13,6.54,B Centre-West and North-East
+MS,701,15.19,13,9.70,B Centre-West and North-East
+ES,1995,15.33,13,10.73,A South and South-East
+TO,274,17.23,15,9.85,C North
+MT,886,17.59,16,5.98,B Centre-West and North-East
+PE,1593,17.97,15,9.60,B Centre-West and North-East
+RN,474,18.82,16,9.28,B Centre-West and North-East
+BA,3256,18.87,16,12.16,B Centre-West and North-East
+RO,243,18.91,17,2.88,C North
+PI,476,18.99,16,13.87,B Centre-West and North-East
+PB,517,19.95,18,10.44,B Centre-West and North-East
+AC,80,20.64,18,3.75,C North
+CE,1279,20.82,18,13.76,B Centre-West and North-East
+SE,335,21.03,18,15.22,B Centre-West and North-East
+MA,717,21.12,19,17.43,B Centre-West and North-East
+PA,946,23.32,21,11.21,C North
+AL,397,24.04,22,21.41,B Centre-West and North-East
+AM,145,25.99,25,2.76,C North
+AP,67,26.73,24,2.99,C North
+RR,41,28.98,25,12.20,C North

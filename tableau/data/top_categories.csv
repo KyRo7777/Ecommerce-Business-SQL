@@ -1,11 +1,11 @@
-category,revenue,units,orders
-health_beauty,1258681.34,9670,8836
-watches_gifts,1205005.68,5991,5624
-bed_bath_table,1036988.68,11115,9417
-sports_leisure,988048.97,8641,7720
-computers_accessories,911954.32,7827,6689
-furniture_decor,729762.49,8334,6449
-cool_stuff,635290.85,3796,3632
-housewares,632248.66,6964,5884
-auto,592720.11,4235,3897
-garden_tools,485256.46,4347,3518
+category,revenue,units,orders,highlight
+health_beauty,1258681.34,9670,8836,Top 3 categories
+watches_gifts,1205005.68,5991,5624,Top 3 categories
+bed_bath_table,1036988.68,11115,9417,Top 3 categories
+sports_leisure,988048.97,8641,7720,Other categories
+computers_accessories,911954.32,7827,6689,Other categories
+furniture_decor,729762.49,8334,6449,Other categories
+cool_stuff,635290.85,3796,3632,Other categories
+housewares,632248.66,6964,5884,Other categories
+auto,592720.11,4235,3897,Other categories
+garden_tools,485256.46,4347,3518,Other categories
